@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pelancaran LED & Back to School — SMK Pulau Indah</title>
+    <!-- Muat naik Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Muat naik fon Inter untuk kebolehbacaan maksimum di skrin mudah alih -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        leddark: '#090E1A',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#090E1A] text-slate-100 font-sans antialiased min-h-screen selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+    <!-- ========================================================= -->
+    <!-- TEMPLAT SVG LOGO RASMI SMK PULAU INDAH (BOLEH GUNA SEMULA)-->
+    <!-- ========================================================= -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <defs>
+            <!-- Laluan lengkung teks untuk reben bawah -->
+            <path id="smkpi-ribbon-arc" d="M 38 188 Q 100 218 162 188" />
+            <!-- Klip bentuk perisai -->
+            <clipPath id="smkpi-shield-clip">
+                <path d="M 38 22 H 162 V 104 C 162 146 130 172 100 184 C 70 172 38 146 38 104 Z" />
+            </clipPath>
+        </defs>
+        <symbol id="logo-smkpi" viewBox="0 0 200 220">
+            <!-- Reben Kuning Bahagian Belakang (Kiri & Kanan) -->
+            <path d="M 38 142 C 20 156 16 176 28 188 L 46 176 C 36 168 38 156 46 148 Z" fill="#FACC15" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M 162 142 C 180 156 184 176 172 188 L 154 176 C 164 168 162 156 154 148 Z" fill="#FACC15" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+
+            <!-- Isi Dalam Perisai (4 Kuadran + Jalur Atas) -->
+            <g clip-path="url(#smkpi-shield-clip)">
+                <!-- Jalur Putih Atas: BERILMU BERBAKTI -->
+                <rect x="38" y="22" width="124" height="23" fill="#FFFFFF"/>
+
+                <!-- Kuadran Kiri Atas: Merah + Bulan Sabit & Bintang -->
+                <rect x="38" y="45" width="62" height="62" fill="#D40E14"/>
+                <!-- Bulan Sabit -->
+                <path d="M 73 61 A 15 15 0 1 0 73 91 A 12 12 0 1 1 73 61 Z" fill="#FFFFFF"/>
+                <!-- Bintang 5 Bucu -->
+                <polygon points="81,66 83.4,72.2 90,72.6 84.8,76.8 86.5,83.2 81,79.5 75.5,83.2 77.2,76.8 72,72.6 78.6,72.2" fill="#FFFFFF"/>
+
+                <!-- Kuadran Kanan Atas: Kuning + Obor & 3 Gelung -->
+                <rect x="100" y="45" width="62" height="62" fill="#FACC15"/>
+                <!-- Api Obor -->
+                <path d="M 131 50 C 124 57 123 64 127 71 C 129 73 133 73 135 71 C 140 65 139 58 131 50 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+                <path d="M 131 54 C 127 59 127 65 131 70 C 135 66 135 60 131 54 Z" fill="#111827"/>
+                <!-- Batang Obor -->
+                <rect x="128" y="71" width="6" height="25" rx="1" fill="#111827"/>
+                <!-- 3 Gelung Obor -->
+                <circle cx="123" cy="79" r="5.5" fill="#FACC15" stroke="#111827" stroke-width="2"/>
+                <circle cx="139" cy="79" r="5.5" fill="#FACC15" stroke="#111827" stroke-width="2"/>
+                <circle cx="131" cy="79" r="6" fill="#FACC15" stroke="#111827" stroke-width="2"/>
+
+                <!-- Kuadran Kiri Bawah: Kuning + 3 Ombak Hitam -->
+                <rect x="38" y="107" width="62" height="78" fill="#FACC15"/>
+                <path d="M 34 122 Q 53 115 69 123 T 104 122" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+                <path d="M 34 142 Q 53 135 69 143 T 104 142" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+                <path d="M 34 162 Q 53 155 69 163 T 104 162" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+
+                <!-- Kuadran Kanan Bawah: Merah + Simbol Atom Putih -->
+                <rect x="100" y="107" width="62" height="78" fill="#D40E14"/>
+                <g transform="translate(130 138)" fill="none" stroke="#FFFFFF" stroke-width="2">
+                    <ellipse rx="18" ry="7" transform="rotate(-30)"/>
+                    <ellipse rx="18" ry="7" transform="rotate(30)"/>
+                    <ellipse rx="18" ry="7" transform="rotate(90)"/>
+                    <circle r="2.6" fill="#FFFFFF" stroke="none"/>
+                </g>
+
+                <!-- Garisan Pemisah Kuadran -->
+                <line x1="38" y1="45" x2="162" y2="45" stroke="#111827" stroke-width="2.5"/>
+                <line x1="100" y1="45" x2="100" y2="184" stroke="#111827" stroke-width="2.5"/>
+                <line x1="38" y1="107" x2="162" y2="107" stroke="#111827" stroke-width="2.5"/>
+            </g>
+
+            <!-- Sempadan Luar Perisai -->
+            <path d="M 38 22 H 162 V 104 C 162 146 130 172 100 184 C 70 172 38 146 38 104 Z" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+
+            <!-- Teks Motto Atas -->
+            <text x="100" y="38" text-anchor="middle" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.3">BERILMU BERBAKTI</text>
+
+            <!-- Reben Kuning Depan: SMK PULAU INDAH -->
+            <path d="M 28 164 Q 100 198 172 164 L 166 192 Q 100 222 34 192 Z" fill="#FACC15" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+            <text fill="#111827" font-family="Georgia, serif" font-size="13.5" font-weight="700" letter-spacing="0.4">
+                <textPath href="#smkpi-ribbon-arc" startOffset="50%" text-anchor="middle">SMK PULAU INDAH</textPath>
+            </text>
+        </symbol>
+    </svg>
+
+    <!-- Kesan Pancaran Cahaya LED Latar Belakang Halus -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-24 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-24 right-0 w-56 h-56 bg-amber-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PENGEPALA LEKAT (STICKY HEADER) DENGAN LOGO SEKOLAH       -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-30 bg-[#090E1A]/90 backdrop-blur-lg border-b border-slate-800/80">
+        <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <!-- Logo Rasmi SMKPI + Nama Sekolah -->
+            <button type="button" onclick="navigateTo('utama')" class="flex items-center gap-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-2xl">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1 shadow-md shadow-sky-500/15 ring-2 ring-sky-400/40 shrink-0 flex items-center justify-center transition-transform group-hover:scale-105">
+                    <svg class="w-full h-full" role="img" aria-label="Logo Rasmi SMK Pulau Indah">
+                        <use href="#logo-smkpi"></use>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-sky-400 truncate">SMK Pulau Indah</p>
+                    <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight truncate">Minggu 1 Persekolahan</h1>
+                </div>
+            </button>
+
+            <!-- Lencana Tarikh & Butang Saiz Fon Pantas -->
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700/90 text-xs font-semibold text-slate-300">
+                    4–8 Jan 2027
+                </span>
+                <button type="button" id="btn-font-toggle" onclick="toggleFontSize()" title="Tukar saiz tulisan" aria-label="Tukar saiz tulisan" class="h-10 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-700 text-xs font-bold text-sky-300 transition flex items-center gap-1.5">
+                    <span class="text-sm leading-none">Aa</span>
+                    <span id="font-label" class="hidden sm:inline">Biasa</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- KANDUNGAN UTAMA APLIKASI (4 PAPARAN TAB)                  -->
+    <!-- ========================================================= -->
+    <main id="app-root" class="max-w-2xl mx-auto px-4 pt-5 pb-28 transition-all">
+
+        <!-- ===================================================== -->
+        <!-- PAPARAN 1: UTAMA (MENGEKALKAN GAYA REKA BENTUK A)     -->
+        <!-- ===================================================== -->
+        <section id="view-utama" class="space-y-5">
+
+            <!-- Kad Wira (Hero Card) Bercahaya LED -->
+            <div class="relative rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-sky-500/20 via-indigo-950/90 to-slate-900 border border-sky-400/35 shadow-xl shadow-sky-500/10 overflow-hidden">
+                <!-- Kesan Cahaya Latar Halus -->
+                <div class="absolute -top-12 -right-12 w-36 h-36 bg-sky-400/25 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-amber-400/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/15 border border-sky-400/35 text-xs font-semibold text-sky-300">
+                            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                            Sorotan Utama • Selasa, 5 Jan 2027
+                        </div>
+                        <span class="sm:hidden text-xs font-semibold text-slate-300 bg-slate-900/70 px-2.5 py-1 rounded-lg border border-slate-700/70">
+                            4–8 Jan 2027
+                        </span>
+                    </div>
+
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-snug">
+                        Perasmian Skrin LED &amp; Program Sekolah
+                    </h2>
+                    <p class="text-sm text-slate-200 mt-2 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+                        <span>10.30 pagi • Dewan Samudera Damai</span>
+                    </p>
+
+                    <!-- Butang Utama: "Back to School SMKPI" -->
+                    <button type="button" onclick="openBackToSchool('tentatif')" class="mt-4 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2.5 transition">
+                        <span>Back to School SMKPI</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+
+                    <!-- Pintasan Pantas Bawah Butang Utama -->
+                    <div class="grid grid-cols-3 gap-2 mt-3">
+                        <button type="button" onclick="openBackToSchool('penerima')" class="py-2 px-2 rounded-xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-700/80 text-xs font-semibold text-sky-200 transition text-center">
+                            145 Penerima
+                        </button>
+                        <button type="button" onclick="openBackToSchool('pelan')" class="py-2 px-2 rounded-xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-700/80 text-xs font-semibold text-sky-200 transition text-center">
+                            Pelan Dewan
+                        </button>
+                        <button type="button" onclick="openBackToSchool('ajk')" class="py-2 px-2 rounded-xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-700/80 text-xs font-semibold text-sky-200 transition text-center">
+                            Senarai AJK
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pemilih Sesi Pagi & Petang (Suis Segmen Gelap) -->
+            <div class="bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800 grid grid-cols-2 gap-1.5" role="tablist" aria-label="Pilih Sesi Persekolahan">
+                <button type="button" id="btn-sesi-pagi" onclick="setHomeSession('pagi')" role="tab" aria-selected="true" class="py-2.5 px-3 rounded-xl text-center text-xs sm:text-sm font-bold transition">
+                    Sesi Pagi (T3–T5)
+                </button>
+                <button type="button" id="btn-sesi-petang" onclick="setHomeSession('petang')" role="tab" aria-selected="false" class="py-2.5 px-3 rounded-xl text-center text-xs sm:text-sm font-bold transition">
+                    Sesi Petang (T1–T2)
+                </button>
+            </div>
+
+            <!-- Jalur Pemilih Hari (Isnin - Jumaat) -->
+            <div>
+                <div class="flex items-center justify-between mb-2.5">
+                    <h3 class="text-sm font-bold text-slate-100">Program Mengikut Hari</h3>
+                    <span id="home-session-subtitle" class="text-xs text-sky-400 font-semibold">Januari 2027 • Sesi Pagi</span>
+                </div>
+                <div id="home-day-selector" class="grid grid-cols-5 gap-2" role="tablist" aria-label="Pilih Hari Minggu 1">
+                    <!-- Dijana secara dinamik oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Garis Masa Menegak (Jadual Hari & Sesi Dipilih) -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <p id="home-active-day-title" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Selasa, 5 Januari 2027
+                    </p>
+                    <button type="button" onclick="navigateTo('minggu1')" class="text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                        Lihat Semua Hari →
+                    </button>
+                </div>
+
+                <!-- Senarai Slot Garis Masa -->
+                <div id="home-timeline" class="space-y-3">
+                    <!-- Dijana secara dinamik oleh JavaScript -->
+                </div>
+
+                <!-- Kad Tukar Sesi Pantas di Bawah Garis Masa -->
+                <button type="button" id="home-switch-session-card" onclick="toggleHomeSession()" class="w-full text-left rounded-2xl bg-slate-900/75 hover:bg-slate-800/90 border border-slate-800 hover:border-indigo-400/40 p-3.5 flex items-center justify-between gap-3 transition active:scale-[0.99]">
+                    <!-- Dijana secara dinamik oleh JavaScript -->
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- PAPARAN 2: MINGGU 1 (JADUAL LENGKAP & CARIAN)         -->
+        <!-- ===================================================== -->
+        <section id="view-minggu1" class="hidden space-y-5">
+            <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">4 – 8 Januari 2027</span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Jadual Lengkap Minggu 1</h2>
+                        <p class="text-xs text-slate-400 mt-1">Program Minggu Pertama (Pagi) &amp; SERASI Indah Gemilang (Petang)</p>
+                    </div>
+                    <button type="button" onclick="openAturCaraModal()" class="shrink-0 px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-bold text-sky-300 transition">
+                        Atur Cara Rasmi
+                    </button>
+                </div>
+
+                <!-- Bar Carian Aktiviti -->
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                    <input type="text" id="m1-search" oninput="renderWeek1Full()" placeholder="Cari aktiviti, tempat atau guru PIC (cth: NILAM, UBK, Dewan)..." class="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-950 border border-slate-700/90 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-sm text-white placeholder-slate-500 outline-none transition">
+                    <button type="button" id="m1-clear-search" onclick="clearWeek1Search()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" aria-label="Padam carian">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Penapis Sesi -->
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-m1-session="semua" onclick="setWeek1Filter('session', 'semua')" class="m1-session-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition">Semua Sesi</button>
+                    <button type="button" data-m1-session="pagi" onclick="setWeek1Filter('session', 'pagi')" class="m1-session-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition">Sesi Pagi (T3–T5)</button>
+                    <button type="button" data-m1-session="petang" onclick="setWeek1Filter('session', 'petang')" class="m1-session-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition">Sesi Petang (T1–T2)</button>
+                </div>
+
+                <!-- Penapis Hari -->
+                <div class="flex gap-1.5 overflow-x-auto pb-1">
+                    <button type="button" data-m1-day="semua" onclick="setWeek1Filter('day', 'semua')" class="m1-day-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Semua Hari</button>
+                    <button type="button" data-m1-day="isnin" onclick="setWeek1Filter('day', 'isnin')" class="m1-day-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Isnin (4)</button>
+                    <button type="button" data-m1-day="selasa" onclick="setWeek1Filter('day', 'selasa')" class="m1-day-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Selasa (5)</button>
+                    <button type="button" data-m1-day="rabu" onclick="setWeek1Filter('day', 'rabu')" class="m1-day-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Rabu (6)</button>
+                    <button type="button" data-m1-day="khamis" onclick="setWeek1Filter('day', 'khamis')" class="m1-day-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Khamis (7)</button>
+                    <button type="button" data-m1-day="jumaat" onclick="setWeek1Filter('day', 'jumaat')" class="m1-day-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Jumaat (8)</button>
+                </div>
+            </div>
+
+            <!-- Bekas Senarai Penuh Minggu 1 -->
+            <div id="m1-results" class="space-y-4">
+                <!-- Dijana secara dinamik oleh JavaScript -->
+            </div>
+
+            <p class="text-center text-xs text-slate-500 pt-1">
+                * Jadual tertakluk kepada perubahan semasa oleh pihak pentadbiran SMK Pulau Indah.
+            </p>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- PAPARAN 3: PELANCARAN LED & BACK TO SCHOOL SMKPI      -->
+        <!-- ===================================================== -->
+        <section id="view-ledbts" class="hidden space-y-5">
+
+            <!-- Kad Pengepala Acara Khas -->
+            <div class="rounded-3xl p-5 bg-gradient-to-br from-amber-500/20 via-slate-900 to-sky-950/80 border border-amber-400/35 shadow-lg">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-[11px] font-bold text-amber-300">
+                            Majlis Rasmi Sekolah
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white mt-2 leading-snug">
+                            Perasmian Sumbangan Skrin LED &amp; Back to School SMKPI
+                        </h2>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4 text-xs">
+                    <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                        <p class="text-slate-400 font-medium">Tarikh &amp; Hari</p>
+                        <p class="text-white font-bold mt-0.5">Selasa, 5 Jan 2027</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                        <p class="text-slate-400 font-medium">Masa</p>
+                        <p class="text-amber-300 font-bold mt-0.5">10.30 pagi</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                        <p class="text-slate-400 font-medium">Tempat</p>
+                        <p class="text-sky-300 font-bold mt-0.5">Dewan Samudera Damai</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Tab Navigasi Dalam Halaman LED & BTS -->
+            <div class="bg-slate-900/95 p-1.5 rounded-2xl border border-slate-800 grid grid-cols-4 gap-1" role="tablist" aria-label="Bahagian Back to School">
+                <button type="button" data-bts-tab="tentatif" onclick="setBtsSubtab('tentatif')" class="bts-tab-btn py-2.5 px-1.5 rounded-xl text-xs font-bold text-center transition">Tentatif</button>
+                <button type="button" data-bts-tab="penerima" onclick="setBtsSubtab('penerima')" class="bts-tab-btn py-2.5 px-1.5 rounded-xl text-xs font-bold text-center transition">Penerima</button>
+                <button type="button" data-bts-tab="pelan" onclick="setBtsSubtab('pelan')" class="bts-tab-btn py-2.5 px-1.5 rounded-xl text-xs font-bold text-center transition">Pelan</button>
+                <button type="button" data-bts-tab="ajk" onclick="setBtsSubtab('ajk')" class="bts-tab-btn py-2.5 px-1.5 rounded-xl text-xs font-bold text-center transition">AJK</button>
+            </div>
+
+            <!-- Sub-Paparan 3A: Tentatif Majlis -->
+            <div id="bts-panel-tentatif" class="space-y-3">
+                <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-4">
+                    <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        Tentatif Program Rasmi
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div class="flex gap-3">
+                            <div class="w-16 shrink-0 text-right">
+                                <span class="text-xs font-extrabold text-sky-400">10:45</span>
+                                <span class="block text-[10px] text-slate-400">pagi</span>
+                            </div>
+                            <div class="flex-1 rounded-xl bg-slate-950/80 border border-slate-800 p-3">
+                                <p class="text-sm font-bold text-white">Ketibaan Perasmi</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Pendaftaran pelawat di foyer parkir pengetua &amp; sambutan pentadbir.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <div class="w-16 shrink-0 text-right">
+                                <span class="text-xs font-extrabold text-amber-400">11:00</span>
+                                <span class="block text-[10px] text-amber-400/70">pagi</span>
+                            </div>
+                            <div class="flex-1 rounded-xl bg-gradient-to-br from-amber-500/15 to-slate-950 border border-amber-400/35 p-3.5">
+                                <p class="text-sm font-extrabold text-amber-200">Majlis Perasmian &amp; Simbolik Penyerahan</p>
+                                <ul class="mt-2 space-y-1.5 text-xs text-slate-200">
+                                    <li class="flex items-start gap-2"><span class="text-amber-400">•</span> Ucapan Aluan Pengerusi Majlis</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-400">•</span> Nyanyian Lagu Negaraku &amp; Lagu Negeri Selangor</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-400">•</span> Bacaan Doa (Rakan Surau)</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-400">•</span> Ucapan Pengetua SMK Pulau Indah</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-400">•</span> Ucapan Perasmian &amp; Gimik Perasmian Skrin LED</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-400">•</span> Simbolik Penyerahan Sumbangan 'Back To School' di atas pentas</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <div class="w-16 shrink-0 text-right">
+                                <span class="text-xs font-extrabold text-sky-400">11:40</span>
+                                <span class="block text-[10px] text-slate-400">pagi</span>
+                            </div>
+                            <div class="flex-1 rounded-xl bg-slate-950/80 border border-slate-800 p-3">
+                                <p class="text-sm font-bold text-white">Majlis Bersurai &amp; Jamuan</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Jamuan dif jemputan dan pentadbir mengikut pelan jamuan.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <div class="w-16 shrink-0 text-right">
+                                <span class="text-xs font-extrabold text-emerald-400">11:45</span>
+                                <span class="block text-[10px] text-emerald-400/70">pagi</span>
+                            </div>
+                            <div class="flex-1 rounded-xl bg-emerald-500/10 border border-emerald-400/30 p-3">
+                                <p class="text-sm font-bold text-emerald-200">Penyerahan Sumbangan Back To School</p>
+                                <p class="text-xs text-slate-300 mt-0.5">Bertempat di bahagian belakang Dewan (Kaunter Daftar &amp; Kaunter 1–6).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Paparan 3B: Senarai Nama Penerima (145 Murid) -->
+            <div id="bts-panel-penerima" class="hidden space-y-4">
+                <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-white">Senarai Penerima 'Back To School'</h3>
+                            <p class="text-xs text-slate-400">Berdasarkan kelas 2026 • Sila semak nama sebelum pendaftaran.</p>
+                        </div>
+                        <span id="penerima-count-badge" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-400/35 text-xs font-extrabold text-amber-300 shrink-0">
+                            145 Murid
+                        </span>
+                    </div>
+
+                    <!-- Carian Nama / Kelas -->
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                        <input type="text" id="penerima-search" oninput="renderRecipients()" placeholder="Taip nama murid atau nama kelas (cth: 2 GAMMA)..." class="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-sm text-white placeholder-slate-500 outline-none transition">
+                        <button type="button" id="penerima-clear" onclick="clearRecipientSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" aria-label="Padam carian">✕</button>
+                    </div>
+
+                    <!-- Penapis Tingkatan -->
+                    <div class="flex gap-1.5 overflow-x-auto pb-1">
+                        <button type="button" data-ting="semua" onclick="setRecipientForm('semua')" class="ting-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition">Semua (145)</button>
+                        <button type="button" data-ting="1" onclick="setRecipientForm('1')" class="ting-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition">Ting. 1</button>
+                        <button type="button" data-ting="2" onclick="setRecipientForm('2')" class="ting-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition">Ting. 2</button>
+                        <button type="button" data-ting="3" onclick="setRecipientForm('3')" class="ting-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition">Ting. 3</button>
+                        <button type="button" data-ting="4" onclick="setRecipientForm('4')" class="ting-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition">Ting. 4</button>
+                    </div>
+                </div>
+
+                <!-- Senarai Penerima -->
+                <div id="penerima-list" class="space-y-2">
+                    <!-- Dijana secara dinamik oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Sub-Paparan 3C: Pelan Susunan Dewan Interaktif -->
+            <div id="bts-panel-pelan" class="hidden space-y-4">
+                <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-4">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-white">Pelan Susunan Dewan Samudera Damai</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Ketik mana-mana zon di bawah untuk melihat panduan lokasi.</p>
+                    </div>
+
+                    <!-- Paparan Info Zon Aktif -->
+                    <div id="pelan-info-box" class="rounded-xl bg-sky-500/15 border border-sky-400/35 p-3 text-xs text-sky-100">
+                        <span class="font-bold text-sky-300">Panduan:</span> Ketik zon Pentas, Tempat Duduk atau Kaunter untuk keterangan terperinci.
+                    </div>
+
+                    <!-- Rajah Interaktif Dewan -->
+                    <div class="rounded-2xl bg-slate-950 border border-slate-800 p-3 sm:p-4 space-y-3">
+                        <!-- Pentas -->
+                        <button type="button" onclick="selectHallZone('Pentas Utama', 'Lokasi Skrin LED, Ucapan Pengetua, Ucapan Perasmi, Gimik Perasmian dan Simbolik Penyerahan Sumbangan Back To School.')" class="w-full py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-extrabold text-sm tracking-widest uppercase transition">
+                            PENTAS
+                        </button>
+
+                        <!-- Pintu Depan & Perasmi -->
+                        <div class="grid grid-cols-12 gap-2 items-center">
+                            <button type="button" onclick="selectHallZone('Pintu Hadapan (Kiri)', 'Laluan masuk hadapan dewan berhampiran pentas.')" class="col-span-2 py-2.5 rounded-lg bg-rose-900/50 border border-rose-500/40 text-[10px] font-bold text-rose-200 text-center">
+                                PINTU
+                            </button>
+                            <button type="button" onclick="selectHallZone('Perasmi & Pentadbir', 'Tempat duduk khas Tetamu Kehormat (Perasmi), Pengetua dan barisan Pentadbir SMK Pulau Indah.')" class="col-span-8 py-2.5 rounded-xl bg-orange-400/20 hover:bg-orange-400/30 border border-orange-300/40 text-orange-100 font-bold text-xs text-center transition">
+                                PERASMI DAN PENTADBIR
+                            </button>
+                            <button type="button" onclick="selectHallZone('Pintu Hadapan (Kanan)', 'Laluan masuk hadapan dewan berhampiran pentas.')" class="col-span-2 py-2.5 rounded-lg bg-rose-900/50 border border-rose-500/40 text-[10px] font-bold text-rose-200 text-center">
+                                PINTU
+                            </button>
+                        </div>
+
+                        <!-- Zon Tempat Duduk Murid -->
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <div class="space-y-1.5">
+                                <button type="button" onclick="selectHallZone('Zon PPKI & Murid Perempuan', 'Kawasan tempat duduk murid PPKI dan semua murid perempuan sepanjang majlis berlangsung.')" class="w-full h-24 rounded-xl bg-stone-700/60 hover:bg-stone-700/90 border border-stone-500/50 p-2 text-xs font-bold text-stone-100 flex items-center justify-center text-center transition">
+                                    PPKI DAN MURID PEREMPUAN
+                                </button>
+                                <button type="button" onclick="selectHallZone('Penerima Sumbangan (Perempuan)', 'Barisan khas murid perempuan penerima sumbangan Back To School untuk pergerakan teratur ke kaunter/pentas.')" class="w-full py-2 px-1.5 rounded-lg bg-sky-500/25 hover:bg-sky-500/35 border border-sky-400/50 text-[10px] sm:text-xs font-bold text-sky-200 text-center transition">
+                                    PENERIMA SUMBANGAN (P)
+                                </button>
+                            </div>
+                            <div class="space-y-1.5">
+                                <button type="button" onclick="selectHallZone('Zon Murid Lelaki', 'Kawasan tempat duduk semua murid lelaki di bawah seliaan JK Disiplin.')" class="w-full h-24 rounded-xl bg-stone-700/60 hover:bg-stone-700/90 border border-stone-500/50 p-2 text-xs font-bold text-stone-100 flex items-center justify-center text-center transition">
+                                    MURID LELAKI
+                                </button>
+                                <button type="button" onclick="selectHallZone('Penerima Sumbangan (Lelaki)', 'Barisan khas murid lelaki penerima sumbangan Back To School untuk pergerakan teratur ke kaunter/pentas.')" class="w-full py-2 px-1.5 rounded-lg bg-sky-500/25 hover:bg-sky-500/35 border border-sky-400/50 text-[10px] sm:text-xs font-bold text-sky-200 text-center transition">
+                                    PENERIMA SUMBANGAN (L)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bahagian Belakang Dewan: Kaunter Agihan -->
+                        <div class="pt-2 border-t border-dashed border-slate-800">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 text-center mb-2.5">Bahagian Belakang Dewan (Agihan 11:45 pagi)</p>
+                            <div class="grid grid-cols-2 gap-6 sm:gap-12">
+                                <!-- Kiri -->
+                                <div class="space-y-2">
+                                    <button type="button" onclick="selectHallZone('Kaunter Daftar', 'Pendaftaran kehadiran murid penerima sumbangan Back To School dikendalikan oleh AJK Pendaftaran (Sesi Pagi & Petang).')" class="w-full py-2.5 rounded-xl bg-orange-500/25 hover:bg-orange-500/35 border border-orange-400/60 text-xs font-extrabold text-orange-200 transition">
+                                        KAUNTER DAFTAR
+                                    </button>
+                                    <button type="button" onclick="selectHallZone('Kaunter 1', 'Kaunter agihan sumbangan Back To School dan pengesahan tandatangan murid.')" class="w-full py-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/45 text-xs font-bold text-orange-100 transition">
+                                        KAUNTER 1
+                                    </button>
+                                    <button type="button" onclick="selectHallZone('Kaunter 2', 'Kaunter agihan sumbangan Back To School dan pengesahan tandatangan murid.')" class="w-full py-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/45 text-xs font-bold text-orange-100 transition">
+                                        KAUNTER 2
+                                    </button>
+                                </div>
+                                <!-- Kanan -->
+                                <div class="space-y-2">
+                                    <button type="button" onclick="selectHallZone('Kaunter 3', 'Kaunter agihan sumbangan Back To School dan pengesahan tandatangan murid.')" class="w-full py-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/45 text-xs font-bold text-orange-100 transition">
+                                        KAUNTER 3
+                                    </button>
+                                    <button type="button" onclick="selectHallZone('Kaunter 4', 'Kaunter agihan sumbangan Back To School dan pengesahan tandatangan murid.')" class="w-full py-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/45 text-xs font-bold text-orange-100 transition">
+                                        KAUNTER 4
+                                    </button>
+                                    <button type="button" onclick="selectHallZone('Kaunter 6', 'Kaunter agihan sumbangan Back To School dan semakan akhir penerimaan sumbangan.')" class="w-full py-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/45 text-xs font-bold text-orange-100 transition">
+                                        KAUNTER 6
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pintu Belakang -->
+                        <div class="grid grid-cols-2 gap-4 pt-2 max-w-xs mx-auto">
+                            <button type="button" onclick="selectHallZone('Pintu Belakang (Kiri)', 'Laluan masuk/keluar utama murid di bahagian belakang Dewan Samudera Damai.')" class="py-1.5 rounded-lg bg-rose-900/50 border border-rose-500/40 text-[10px] font-bold text-rose-200 text-center">
+                                PINTU BELAKANG
+                            </button>
+                            <button type="button" onclick="selectHallZone('Pintu Belakang (Kanan)', 'Laluan masuk/keluar utama murid di bahagian belakang Dewan Samudera Damai.')" class="py-1.5 rounded-lg bg-rose-900/50 border border-rose-500/40 text-[10px] font-bold text-rose-200 text-center">
+                                PINTU BELAKANG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Paparan 3D: Senarai Ahli Jawatankuasa -->
+            <div id="bts-panel-ajk" class="hidden space-y-4">
+                <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+                    <h3 class="text-sm font-extrabold text-white">Senarai Ahli Jawatankuasa</h3>
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                        <input type="text" id="ajk-search" oninput="renderAjk()" placeholder="Cari nama guru atau tugasan AJK..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 text-sm text-white placeholder-slate-500 outline-none">
+                    </div>
+                </div>
+
+                <div id="ajk-list" class="space-y-3">
+                    <!-- Dijana secara dinamik oleh JavaScript -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- PAPARAN 4: INFO & PANDUAN SEKOLAH                     -->
+        <!-- ===================================================== -->
+        <section id="view-info" class="hidden space-y-5">
+            <!-- Kad Identiti Sekolah + Logo Besar -->
+            <div class="rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-6 text-center space-y-3">
+                <div class="w-24 h-24 mx-auto rounded-3xl bg-white p-2 shadow-xl shadow-sky-500/15 ring-4 ring-sky-400/30 flex items-center justify-center">
+                    <svg class="w-full h-full" role="img" aria-label="Logo Rasmi SMK Pulau Indah">
+                        <use href="#logo-smkpi"></use>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Berilmu Berbakti</span>
+                    <h2 class="text-xl font-extrabold text-white mt-1">SMK Pulau Indah</h2>
+                    <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+                        Portal Digital Program Perasmian Sumbangan Skrin LED, Back to School &amp; Minggu Pertama Persekolahan 2027.
+                    </p>
+                </div>
+                <div class="inline-block px-3.5 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-xs font-semibold text-indigo-200">
+                    Tema SERASI: "Kenali Sekolah, Bina Potensi, Cipta Kecemerlangan"
+                </div>
+            </div>
+
+            <!-- Maklumat Pengurusan -->
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+                <h3 class="text-sm font-extrabold text-white">Pengesahan &amp; Pentadbiran</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+                        <p class="text-sky-400 font-bold uppercase text-[10px]">Pengetua</p>
+                        <p class="text-white font-bold text-sm mt-0.5">Puan Norala binti Ab Kadir</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+                        <p class="text-sky-400 font-bold uppercase text-[10px]">PK Hal Ehwal Murid</p>
+                        <p class="text-white font-bold text-sm mt-0.5">Puan Azlinda binti Abdullah</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Waktu Persekolahan Minggu 1 -->
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+                <h3 class="text-sm font-extrabold text-white">Panduan Waktu Sesi Minggu 1</h3>
+                <div class="space-y-2.5 text-xs">
+                    <div class="rounded-xl bg-sky-500/10 border border-sky-400/30 p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <p class="font-bold text-sky-200">Sesi Pagi (Tingkatan 3, 4 &amp; 5)</p>
+                            <p class="text-slate-300 mt-0.5">Isnin – Rabu: 7.30 pg – 12.50 tgh • Khamis &amp; Jumaat: 7.30 pg – 12.20 tgh</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-indigo-500/10 border border-indigo-400/30 p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <p class="font-bold text-indigo-200">Sesi Petang (Tingkatan 1 &amp; 2)</p>
+                            <p class="text-slate-300 mt-0.5">Isnin – Khamis: 1.00 ptg – 6.20 ptg • Jumaat: 2.20 ptg – 6.20 ptg</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tindakan Pantas & Aksesibiliti -->
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+                <h3 class="text-sm font-extrabold text-white">Kemudahan Pengguna</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" onclick="copyEventSummary()" class="py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span>Salin Info Majlis (WhatsApp)</span>
+                    </button>
+                    <button type="button" onclick="toggleFontSize()" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] border border-slate-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+                        <span>Tukar Saiz Tulisan (Biasa / Besar)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- BAR NAVIGASI BAWAH (GAYA REKA BENTUK A - SEMUA BERFUNGSI) -->
+    <!-- ========================================================= -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800/90" aria-label="Navigasi Utama">
+        <div class="max-w-2xl mx-auto px-3 py-2 grid grid-cols-4 gap-1">
+            <button type="button" data-nav="utama" onclick="navigateTo('utama')" class="nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span class="text-[11px] font-bold">Utama</span>
+            </button>
+            <button type="button" data-nav="minggu1" onclick="navigateTo('minggu1')" class="nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span class="text-[11px] font-semibold">Minggu 1</span>
+            </button>
+            <button type="button" data-nav="ledbts" onclick="navigateTo('ledbts')" class="nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span class="text-[11px] font-semibold">LED &amp; BTS</span>
+            </button>
+            <button type="button" data-nav="info" onclick="navigateTo('info')" class="nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-[11px] font-semibold">Info</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- MODAL BUTIRAN PROGRAM / ATUR CARA                         -->
+    <!-- ========================================================= -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="closeModalBackdrop(event)">
+        <div class="w-full sm:max-w-lg bg-slate-900 border-t sm:border border-slate-700 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[85vh] overflow-y-auto space-y-4">
+            <div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto sm:hidden"></div>
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-[11px] font-bold text-sky-300">Butiran</span>
+                    <h3 id="modal-title" class="text-lg font-extrabold text-white mt-1.5 leading-snug">Tajuk Program</h3>
+                </div>
+                <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition" aria-label="Tutup">
+                    ✕
+                </button>
+            </div>
+            <div id="modal-body" class="space-y-3 text-sm text-slate-200">
+                <!-- Diisi secara dinamik -->
+            </div>
+            <div class="pt-2">
+                <button type="button" onclick="closeModal()" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PEMBERITAHUAN TOAST (PENGGANTI ALERT)                     -->
+    <!-- ========================================================= -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-emerald-500 text-slate-950 font-bold text-xs shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+        Maklumat disalin!
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SKRIP DATA & INTERAKSI PENUH                              -->
+    <!-- ========================================================= -->
+    <script>
+        // ============================================================
+        // 1. DATA JADUAL MINGGU 1 (SESI PAGI & SESI PETANG)
+        // ============================================================
+        const DAYS_META = [
+            { id: 'isnin',  short: 'ISN', label: 'Isnin',  dateNum: '4', fullDate: 'Isnin, 4 Januari 2027' },
+            { id: 'selasa', short: 'SEL', label: 'Selasa', dateNum: '5', fullDate: 'Selasa, 5 Januari 2027' },
+            { id: 'rabu',   short: 'RAB', label: 'Rabu',   dateNum: '6', fullDate: 'Rabu, 6 Januari 2027' },
+            { id: 'khamis', short: 'KHA', label: 'Khamis', dateNum: '7', fullDate: 'Khamis, 7 Januari 2027' },
+            { id: 'jumaat', short: 'JUM', label: 'Jumaat', dateNum: '8', fullDate: 'Jumaat, 8 Januari 2027' },
+        ];
+
+        const SCHEDULE_DATA = {
+            pagi: {
+                isnin: [
+                    {
+                        timeStart: '7:30', period: 'pagi', timeRange: '7.30 – 8.40 pagi',
+                        title: 'Perhimpunan Rasmi, Bacaan Yasin & Doa Selamat',
+                        location: 'Dataran Kokurikulum',
+                        pic: 'KGB 1, Ustaz Johan Mahudi, Kumpulan 1 & Ustazah Maziana',
+                        target: 'Semua Murid Sesi Pagi (T3, T4, T5)',
+                        notes: 'Merangkumi ketibaan pentadbir, bacaan Yasin & doa selamat, nyanyian 3 buah lagu rasmi, ikrar, ucapan Guru Bertugas Minggu 1 dan ucapan Pengetua.'
+                    },
+                    {
+                        timeStart: '8:40', period: 'pagi', timeRange: '8.40 – 10.10 pagi',
+                        title: 'Pendaftaran KP, SP, PBB & Rumah Sukan',
+                        location: 'Lokasi akan dimaklumkan',
+                        pic: 'Unit Kokurikulum',
+                        target: 'Tingkatan 3, 4 & 5',
+                        notes: 'Pendaftaran unit Kelab & Persatuan (KP), Sukan & Permainan (SP), Pasukan Badan Beruniform (PBB) dan Rumah Sukan.'
+                    },
+                    {
+                        timeStart: '10:10', period: 'pagi', timeRange: '10.10 – 10.50 pagi',
+                        title: 'Rehat',
+                        location: 'Kantin Sekolah',
+                        pic: 'Guru Bertugas Mingguan',
+                        target: 'Semua Murid Sesi Pagi',
+                        isBreak: true
+                    },
+                    {
+                        timeStart: '10:50', period: 'pagi', timeRange: '10.50 – 11.50 pagi',
+                        title: 'Taklimat NILAM',
+                        location: 'Dewan (Tingkatan 4 & 5)',
+                        pic: 'Unit Pusat Sumber Sekolah (PSS)',
+                        target: 'Tingkatan 4 & 5',
+                        notes: 'Penerangan pengisian rekod bacaan NILAM bagi sesi persekolahan 2027.'
+                    },
+                    {
+                        timeStart: '11:50', period: 'pagi', timeRange: '11.50 – 12.50 tgh',
+                        title: 'Slot UBK / Ceramah Motivasi',
+                        location: 'Surau (Tingkatan 3)',
+                        pic: 'Unit Bimbingan & Kaunseling (UBK)',
+                        target: 'Tingkatan 3',
+                        notes: 'Pengisian motivasi awal tahun bagi meningkatkan persediaan mental dan akademik murid.'
+                    }
+                ],
+                selasa: [
+                    {
+                        timeStart: '7:30', period: 'pagi', timeRange: '7.30 – 8.00 pagi',
+                        title: 'Perhimpunan Pagi & Back To School',
+                        location: 'Dataran Kokurikulum',
+                        pic: 'KGB 1, Guru Disiplin & Pegawai Polis Seranta (PPS)',
+                        target: 'Semua Murid Sesi Pagi',
+                        notes: 'Ketibaan Pentadbir & PPS, nyanyian Lagu Negaraku, ucapan Pegawai Polis Seranta, pengumuman serta bacaan Surah Al-Asr.'
+                    },
+                    {
+                        timeStart: '8:00', period: 'pagi', timeRange: '8.00 – 10.00 pagi',
+                        title: 'Taklimat Disiplin',
+                        location: 'Dewan (Lelaki) • Surau (Perempuan)',
+                        pic: 'Semua JK Disiplin (Dewan: Johan, Munzir • Surau: Sakinah, Mastura, Tzar)',
+                        target: 'Tingkatan 3, 4 & 5',
+                        notes: 'Penerangan peraturan sekolah, sahsiah diri dan pematuhan etika pemakaian.'
+                    },
+                    {
+                        timeStart: '10:00', period: 'pagi', timeRange: '10.00 – 10.40 pagi',
+                        title: 'Rehat',
+                        location: 'Kantin Sekolah',
+                        pic: 'Guru Bertugas Mingguan',
+                        target: 'Semua Murid Sesi Pagi',
+                        isBreak: true
+                    },
+                    {
+                        timeStart: '10:30', period: 'pagi', timeRange: '10.30 – 12.50 tgh',
+                        title: 'Pelancaran Skrin LED, Program Bersama Westports & Back to School',
+                        location: 'Dewan Samudera Damai • Bilik Khas / Kelas',
+                        pic: 'AJK Perasmian, Team Digital, JK Bantuan, UBK & Guru Tingkatan 5',
+                        target: 'T4 & Penerima Sumbangan (Dewan) • T3 (Taklimat STEM/Laluan Kerjaya) • T5 (Pengurusan Kelas)',
+                        highlight: true,
+                        actionBts: true,
+                        notes: 'Acara kemuncak perasmian sumbangan Skrin LED bersama Westports serta penyampaian bantuan Back to School SMKPI. Murid T3 mengikuti Taklimat STEM/Kerjaya bersama UBK dan T5 menjalani Pengurusan Kelas.'
+                    }
+                ],
+                rabu: [
+                    {
+                        timeStart: '7:30', period: 'pagi', timeRange: '7.30 – 8.00 pagi',
+                        title: 'Perhimpunan Pagi',
+                        location: 'Dataran Kokurikulum',
+                        pic: 'KGD 1',
+                        target: 'Semua Murid Sesi Pagi'
+                    },
+                    {
+                        timeStart: '8:00', period: 'pagi', timeRange: '8.00 – 9.50 pagi',
+                        title: 'Ceramah Keselamatan Siber & Keselamatan Jalan Raya',
+                        location: 'Surau (T3: Buli Siber) • Dewan (T4 & T5: Jalan Raya)',
+                        pic: 'JK Keselamatan',
+                        target: 'Tingkatan 3, 4 & 5',
+                        notes: 'Kesedaran pencegahan buli siber untuk Tingkatan 3 di Surau serta ceramah keselamatan jalan raya bagi Tingkatan 4 & 5 di Dewan.'
+                    },
+                    {
+                        timeStart: '9:50', period: 'pagi', timeRange: '9.50 – 10.20 pagi',
+                        title: 'Rehat',
+                        location: 'Kantin Sekolah',
+                        pic: 'Guru Bertugas',
+                        target: 'Semua Murid Sesi Pagi',
+                        isBreak: true
+                    },
+                    {
+                        timeStart: '10:20', period: 'pagi', timeRange: '10.20 – 12.50 tgh',
+                        title: 'Ceramah Undang-Undang (Pihak Penjara) & JAMPI / Fun Learning',
+                        location: 'Dewan (T3 & T4) • Bilik Darjah (T5)',
+                        pic: 'JK Keselamatan & Guru Mata Pelajaran Tingkatan 5',
+                        target: 'T3 & T4 (Dewan) • T5 (Bilik Darjah)',
+                        notes: 'Perkongsian kesedaran undang-undang bersama wakil Jabatan Penjara bagi T3 & T4, manakala T5 mengikuti sesi JAMPI / Fun Learning.'
+                    }
+                ],
+                khamis: [
+                    {
+                        timeStart: '7:30', period: 'pagi', timeRange: '7.30 – 8.40 pagi',
+                        title: 'Mesyuarat Agung Kelab & Persatuan (KP)',
+                        location: 'Lokasi akan dimaklumkan',
+                        pic: 'Unit Kokurikulum',
+                        target: 'Semua Murid Sesi Pagi'
+                    },
+                    {
+                        timeStart: '8:40', period: 'pagi', timeRange: '8.40 – 9.50 pagi',
+                        title: 'Mesyuarat Agung Pasukan Badan Beruniform (PBB)',
+                        location: 'Lokasi akan dimaklumkan',
+                        pic: 'Unit Kokurikulum',
+                        target: 'Semua Murid Sesi Pagi'
+                    },
+                    {
+                        timeStart: '10:00', period: 'pagi', timeRange: '10.00 – 10.20 pagi',
+                        title: 'Rehat',
+                        location: 'Kantin Sekolah',
+                        pic: 'Guru Bertugas',
+                        target: 'Semua Murid Sesi Pagi',
+                        isBreak: true
+                    },
+                    {
+                        timeStart: '10:20', period: 'pagi', timeRange: '10.20 – 11.20 pagi',
+                        title: 'Mesyuarat Agung Sukan & Permainan (SP)',
+                        location: 'Lokasi akan dimaklumkan',
+                        pic: 'Unit Kokurikulum',
+                        target: 'Semua Murid Sesi Pagi'
+                    },
+                    {
+                        timeStart: '11:20', period: 'pagi', timeRange: '11.20 – 12.20 tgh',
+                        title: 'Mesyuarat Agung Rumah Sukan',
+                        location: 'Lokasi akan dimaklumkan',
+                        pic: 'Unit Kokurikulum',
+                        target: 'Semua Murid Sesi Pagi'
+                    }
+                ],
+                jumaat: [
+                    {
+                        timeStart: '7:30', period: 'pagi', timeRange: '7.30 – 10.10 pagi',
+                        title: 'Bacaan Yasin & Program Kerohanian "Seindah Akhlakmu"',
+                        location: 'Dewan (Tingkatan 5) • PdPR (Tingkatan 3 & 4)',
+                        pic: 'Panitia Pendidikan Islam',
+                        target: 'Tingkatan 5 di Dewan; Tingkatan 3 & 4 secara PdPR',
+                        notes: 'Pengisian rohani mingguan dan pembentukan akhlak mulia.'
+                    },
+                    {
+                        timeStart: '10:10', period: 'pagi', timeRange: '10.10 – 10.20 pagi',
+                        title: 'Rehat',
+                        location: 'Kantin Sekolah',
+                        pic: 'Guru Bertugas',
+                        target: 'Murid di Sekolah',
+                        isBreak: true
+                    },
+                    {
+                        timeStart: '10:20', period: 'pagi', timeRange: '10.20 – 12.20 tgh',
+                        title: 'Majlis Persaraan',
+                        location: 'Dewan (Tingkatan 4 & 5) • PdPR (Tingkatan 3)',
+                        pic: 'Kelab Bagus',
+                        target: 'Tingkatan 4 & 5 (Dewan); Tingkatan 3 (PdPR)',
+                        highlight: true,
+                        notes: 'Majlis penghargaan dan persaraan warga pendidik SMK Pulau Indah.'
+                    }
+                ]
+            },
+            petang: {
+                isnin: [
+                    {
+                        timeStart: '1:00', period: 'ptg', timeRange: '1.00 – 2.00 ptg',
+                        title: 'Perhimpunan Rasmi (SERASI Indah Gemilang)',
+                        location: 'Dewan / Dataran',
+                        pic: 'Pentadbir & Guru Bertugas Sesi Petang',
+                        target: 'Tingkatan 1 & 2',
+                        notes: 'Nyanyian lagu rasmi, sesi taaruf bersama guru-guru sesi petang dan ucapan alu-aluan.'
+                    },
+                    {
+                        timeStart: '2:00', period: 'ptg', timeRange: '2.00 – 3.00 ptg',
+                        title: 'Kelasku Syurgaku & Penerangan Program Mingguan',
+                        location: 'Kelas Masing-masing',
+                        pic: 'Guru Kelas & Guru Bertugas',
+                        target: 'Tingkatan 1 & 2',
+                        notes: 'Pengurusan kelas, kebersihan bilik darjah dan penerangan aktiviti Minggu 1.'
+                    },
+                    {
+                        timeStart: '3:00', period: 'ptg', timeRange: '3.00 – 3.40 ptg',
+                        title: 'Solat Zohor & Rehat',
+                        location: 'Surau & Kantin',
+                        pic: 'Guru Bertugas',
+                        target: 'Tingkatan 1 & 2',
+                        isBreak: true
+                    },
+                    {
+                        timeStart: '3:40', period: 'ptg', timeRange: '3.40 – 4.40 ptg',
+                        title: 'Pengurusan SPBT (T1) & Langkah Taat Disiplin (T2)',
+                        location: 'Laluan Ilmu (T1) • Dewan (T2)',
+                        pic: 'Guru SPBT (T1) • En. Amirul Fadhil / En. Najmuddin (T2)',
+                        target: 'Tingkatan 1 & Tingkatan 2'
+                    },
+                    {
+                        timeStart: '4:40', period: 'ptg', timeRange: '4.40 – 6.20 ptg',
+                        title: 'Solat Asar, Bicara Kaunselor: Kenali UBK (T1) & Fun Learning (T2)',
+                        location: 'Dewan (T1) • Kelas (T2)',
+                        pic: 'Pn. Nur Syahidah (UBK) & GMP',
+                        target: 'Tingkatan 1 & Tingkatan 2',
+                        notes: 'Solat Asar bergilir (4.40–4.55 ptg T1; 5.00–5.15 ptg T2).'
+                    }
+                ],
+                selasa: [
+                    {
+                        timeStart: '1:00', period: 'ptg', timeRange: '1.00 – 2.00 ptg',
+                        title: 'Taklimat Kokurikulum',
+                        location: 'Dewan',
+                        pic: 'Pn. Aisyah (S/U Kokurikulum)',
+                        target: 'Tingkatan 1 & 2',
+                        notes: 'Pengenalan unit kokurikulum, markah PAJSK dan panduan pemilihan kelab.'
+                    },
+                    {
+                        timeStart: '2:00', period: 'ptg', timeRange: '2.00 – 3.00 ptg',
+                        title: 'Langkah Taat Disiplin (T1) & Fun Learning (T2)',
+                        location: 'Dewan (T1) • Kelas (T2)',
+                        pic: 'En. Amirul Fadhil / En. Najmuddin (T1) & GMP (T2)',
+                        target: 'Tingkatan 1 & 2'
+                    },
+                    {
+                        timeStart: '3:00', period: 'ptg', timeRange: '3.00 – 3.40 ptg',
+                        title: 'Solat Zohor & Rehat',
+                        location: 'Surau & Kantin',
+                        pic: 'Guru Bertugas',
+                        target: 'Tingkatan 1 & 2',
+                        isBreak: true
+                    },
+                    {
+                        timeStart: '3:40', period: 'ptg', timeRange: '3.40 – 4.40 ptg',
+                        title: 'Fun Learning (T1) & Bicara Kaunselor: Self Love (T2)',
+                        location: 'Kelas (T1) • Dewan (T2)',
+                        pic: 'GMP (T1) • Pn. Nur Syahidah (T2)',
+                        target: 'Tingkatan 1 & 2'
+                    },
+                    {
+                        timeStart: '4:40', period: 'ptg', timeRange: '4.40 – 6.20 ptg',
+                        title: 'Solat Asar & Pendaftaran Unit Kokurikulum',
+                        location: 'Surau & Kelas Masing-masing',
+                        pic: 'Guru Kelas',
+                        target: 'Tingkatan 1 & 2',
+                        highlight: true,
+                        notes: 'Solat Asar (4.40–4.55 ptg T1; 5.00–5.15 ptg T2) diikuti pendaftaran rasmi unit kokurikulum.'
+                    }
+                ],
+                rabu: [
+                    {
+                        timeStart: '1:00', period: 'ptg', timeRange: '1.00 – 2.00 ptg',
+                        title: 'Taklimat Kurikulum',
+                        location: 'Dewan',
+                        pic: 'Cik Noradila',
+                        target: 'Tingkatan 1 & 2'
+                    },
+                    {
+                        timeStart: '2:00', period: 'ptg', timeRange: '2.00 – 3.00 ptg',
+                        title: 'Ceria Bersama SPBT (T1) & Fun Learning (T2)',
+                        location: 'Dewan (T1) • Kelas (T2)',
+                        pic: 'Cik Fatihah (T1) • GMP (T2)',
+                        target: 'Tingkatan 1 & 2'
+                    },
+                    {
+                        timeStart: '3:00', period: 'ptg', timeRange: '3.00 – 3.40 ptg',
+                        title: 'Solat Zohor & Rehat',
+                        location: 'Surau & Kantin',
+                        pic: 'Guru Bertugas',
+                        target: 'Tingkatan 1 & 2',
+                        isBreak: true
+                    },
+                    {
+                        timeStart: '3:40', period: 'ptg', timeRange: '3.40 – 4.40 ptg',
+                        title: 'Mesyuarat Agung Kelab dan Persatuan',
+                        location: 'Lokasi Unit Masing-masing',
+                        pic: 'Guru Penasihat Kelab & Persatuan',
+                        target: 'Tingkatan 1 & 2'
+                    },
+                    {
+                        timeStart: '4:40', period: 'ptg', timeRange: '4.40 – 6.20 ptg',
+                        title: 'Solat Asar & Mesyuarat Agung Badan Beruniform',
+                        location: 'Surau & Lokasi Unit',
+                        pic: 'Guru Penasihat PBB',
+                        target: 'Tingkatan 1 & 2',
+                        notes: 'Solat Asar bergilir (4.40–4.55 ptg T1; 5.00–5.15 ptg T2).'
+                    }
+                ],
+                khamis: [
+                    {
+                        timeStart: '1:00', period: 'ptg', timeRange: '1.00 – 2.00 ptg',
+                        title: 'Majlis Peluncuran NILAM Suluh Ilmu',
+                        location: 'Dewan',
+                        pic: 'Pn. Rasyidah',
+                        target: 'Tingkatan 1 & 2',
+                        highlight: true
+                    },
+                    {
+                        timeStart: '2:00', period: 'ptg', timeRange: '2.00 – 3.00 ptg',
+                        title: 'Majlis Peluncuran HEM',
+                        location: 'Dewan',
+                        pic: 'Pn. Nazira',
+                        target: 'Tingkatan 1 & 2'
+                    },
+                    {
+                        timeStart: '3:00', period: 'ptg', timeRange: '3.00 – 3.40 ptg',
+                        title: 'Solat Zohor & Rehat',
+                        location: 'Surau & Kantin',
+                        pic: 'Guru Bertugas',
+                        target: 'Tingkatan 1 & 2',
+                        isBreak: true
+                    },
+                    {
+                        timeStart: '3:40', period: 'ptg', timeRange: '3.40 – 4.40 ptg',
+                        title: 'Mesyuarat Agung Rumah Sukan',
+                        location: 'Lokasi Rumah Sukan',
+                        pic: 'Guru Penasihat Rumah Sukan',
+                        target: 'Tingkatan 1 & 2'
+                    },
+                    {
+                        timeStart: '4:40', period: 'ptg', timeRange: '4.40 – 6.20 ptg',
+                        title: 'Solat Asar & Mesyuarat Agung Sukan & Permainan',
+                        location: 'Surau & Lokasi Unit',
+                        pic: 'Guru Penasihat Sukan & Permainan',
+                        target: 'Tingkatan 1 & 2'
+                    }
+                ],
+                jumaat: [
+                    {
+                        timeStart: '2:20', period: 'ptg', timeRange: '2.20 – 2.50 ptg',
+                        title: 'Bacaan Yasin',
+                        location: 'Dewan',
+                        pic: 'Guru Panitia Pendidikan Islam',
+                        target: 'Tingkatan 1 & 2'
+                    },
+                    {
+                        timeStart: '2:50', period: 'ptg', timeRange: '2.50 – 3.40 ptg',
+                        title: 'Program Seindah Akhlak dan Peribadi',
+                        location: 'Dewan',
+                        pic: 'Guru Panitia Pendidikan Islam',
+                        target: 'Tingkatan 1 & 2'
+                    },
+                    {
+                        timeStart: '3:40', period: 'ptg', timeRange: '3.40 – 4.10 ptg',
+                        title: 'Rehat',
+                        location: 'Kantin Sekolah',
+                        pic: 'Guru Bertugas',
+                        target: 'Tingkatan 1 & 2',
+                        isBreak: true
+                    },
+                    {
+                        timeStart: '4:10', period: 'ptg', timeRange: '4.10 – 5.15 ptg',
+                        title: 'Gaya Hidup Sihat (T1) & Fun Learning (T2)',
+                        location: 'Dewan (T1) • Kelas (T2)',
+                        pic: 'En. Khairul Mustaqim (T1) • GMP (T2)',
+                        target: 'Tingkatan 1 & 2'
+                    },
+                    {
+                        timeStart: '5:15', period: 'ptg', timeRange: '5.15 – 6.20 ptg',
+                        title: 'Fun Learning (T1) & Gaya Hidup Sihat (T2)',
+                        location: 'Kelas (T1) • Dewan (T2)',
+                        pic: 'GMP (T1) • En. Khairul Mustaqim (T2)',
+                        target: 'Tingkatan 1 & 2'
+                    }
+                ]
+            }
+        };
+
+        // ============================================================
+        // 2. DATA 145 PENERIMA BACK TO SCHOOL (KELAS 2026)
+        // ============================================================
+        const RECIPIENTS_RAW = [
+            "1|NUR QHAIRAH AFRINA BINTI KHAIRUL AZMIR|1 ALFA",
+            "2|MUHAMMAD HARITH HARIZ|1 BETA",
+            "3|MUHAMAD OSMAN BIN ZAINUDIN|1 BETA",
+            "4|NURELINA SOFIYA BINTI MOHD TAHIR|1 EPSILON",
+            "5|AHMAD ZULHILMI BIN AHMAD ZAIDI|1 EPSILON",
+            "6|AINUS SOFIYYAH BINTI AZLAN|1 KAPPA",
+            "7|NUR FATIN NADIA BINTI MUHAMAD SAZALI|1 KAPPA",
+            "8|LUQMAN DANISH BIN MOHD ZAIDI|1 LAMBDA",
+            "9|MOHAMMAD NOR RAYYAN BIN MOHAMMAD RIZAL|1 NEUTRON",
+            "10|MUHAMMAD HAIKAL BIN PAZDIR|1 NEUTRON",
+            "11|ZURIKA BINTI MAKIRA|1 NEUTRON",
+            "12|WAN ADIB AMSYA|1 OMEGA",
+            "13|MOHAMMAD IDRIS SHAH|1 OMEGA",
+            "14|JURIS AZIERAS ANAK JURI|1 THETA",
+            "15|MUHAMMAD AIMAN HAFIY BIN INCHE AZIZ|1 THETA",
+            "16|MUHAMMAD ARIFF BIN HASAN|1 THETA",
+            "17|SALRESKY BIN SALBASIR|1 THETA",
+            "18|ABDUL RAHMAN BIN ZALI|1 THETA",
+            "19|MUHAMMAD ADLI BIN WAN HAR|2 ALFA",
+            "20|HANA QISTIMA BINTI AHMADI|2 ALFA",
+            "21|AHMAD SANI BIN ABDULLAH|2 BETA",
+            "22|MUHAMMAD HAQIMY BIN MUHAMMAD SYAFAWI|2 DELTA",
+            "23|SAWAL BIN MORSHIDI|2 DELTA",
+            "24|ATIYAH INSYIRAH BINTI JASMADI|2 DELTA",
+            "25|SITI NUR KHAIRUNNAJWA BINTI HERMAN|2 EPSILON",
+            "26|MUHAMMAD QUYYUM BIN MASAOD|2 EPSILON",
+            "27|MUHAMMAD QUYYUM BIN MASAOD|2 EPSILON",
+            "28|SITI NUR KHAIRUNNAJWA BINTI HERMAN|2 EPSILON",
+            "29|DANIA UMAIRAH BINTI ABDULLAH|2 GAMMA",
+            "30|MELDELEEN NIA ANAK MICHAEL|2 GAMMA",
+            "31|MELUR SURAYA BINTI ABDUL ZHAAHIR|2 GAMMA",
+            "32|MUHAMMAD THAQIF ADHA BIN MUHAMMAD RIZA|2 GAMMA",
+            "33|NUR DAMIA UMAIRAH BINTI MOHD NOR HISHAM|2 GAMMA",
+            "34|NUR KAMADHIA BINTI MOHD RIDZWAN|2 GAMMA",
+            "35|SITI NUR AIN BINTI ABDULLAH|2 GAMMA",
+            "36|RAFIE RAIYAN BIN ABDULLAH|2 KAPPA",
+            "37|MUHAMMAD FAIZ FADHULLAH BIN MUHAMMAD HENRY|2 KAPPA",
+            "38|NUR HIDAYAH BINTI ADNAN|2 KAPPA",
+            "39|NUR HIDAYATI SAFIAH BINTI JAINUDIN|2 KAPPA",
+            "40|NUR FATIHAH NAZIHA BINTI JUHARI|2 KAPPA",
+            "41|NUR AIN MARISSA BINTI AHMAD ZAMRI|2 KAPPA",
+            "42|NUR QISYA AMEERA BINTI MUHAMAD SHAPOR BAKHTIAR|2 KAPPA",
+            "43|SYAZATUL HAZIQAH BINTI NIK HUSIN|2 LAMBDA",
+            "44|NASIR ZIKRULLAH BIN ABDULLAH|2 LAMBDA",
+            "45|RAYFAN ZAFFREL BIN ABDULLAH|2 LAMBDA",
+            "46|NURUL IRDINA HANI BINTI SAFWAN|2 LAMBDA",
+            "47|NUURQASEH TASNIM BATRISYA BINTI YUSMY|2 LAMBDA",
+            "48|MUHAMMAD HAZIQ ASYRAF BIN MUHAMMAD HAFIZAM|2 LAMBDA",
+            "49|NURUL IRDINA HANI BINTI SAFWAN|2 LAMBDA",
+            "50|AMALIA BINTI AZMI|2 NEUTRON",
+            "51|MOHAMAD ASRAF BIN BASRI|2 NEUTRON",
+            "52|MOHAMAD JAFAR SYIDIK BIN ABDUL HALIM|2 NEUTRON",
+            "53|MUHAMMAD QHALIFF ZAFRAN BIN MUHAMAD ASRI|2 NEUTRON",
+            "54|MUHAMMAD RAPI RIDWAN BIN MOHD AFANDI|2 NEUTRON",
+            "55|NOR DANISHA QYAIRA BINTI MUHAMAD SAIFUL NAZRIQ|2 NEUTRON",
+            "56|NURUL RAMADHANNIA MUHAMMAD RIDZUAN BINTI ABDULLAH|2 NEUTRON",
+            "57|QASEH RANIA MARISSA BINTI MOHD KHUZAINI|2 NEUTRON",
+            "58|SITI NOOR HIDAYATULLNATASHA BINTI ABDUL WAHAB|2 NEUTRON",
+            "59|NURBADILAH ATIKAH BINTI MOHD SUKRI|2 OMEGA",
+            "60|MUHAMMAD AISY ZAFRAN BIN MOHD AFERO|2 OMEGA",
+            "61|NURZARA AISYAH HUMAIRAH BINTI SUHAIDI|2 OMEGA",
+            "62|SITI DHIYA' NURNADHIRAH BINTI MOHD SAIFFUL|2 OMEGA",
+            "63|MOHAMAD AZROY ISKANDAR BIN ABDULLAH|2 OMEGA",
+            "64|DZUNNUN AL MASRI BIN MOHD KHAIRUDDIN|2 SIGMA",
+            "65|GULAM AZHARNUR MISKIN BIN MUHAMMAD|2 SIGMA",
+            "66|MUHAMMAD FATEH ADAM BIN MOHAMAD NORAZMAN|2 SIGMA",
+            "67|MUHAMMAD HASBUNALLAH ARASY BIN ABDUL RAHIM|2 SIGMA",
+            "68|NUR DYANA HUMAIRAH ASYIKIN BINTI MOHD RADY|2 SIGMA",
+            "69|NUR LIYANA NADIA BINTI ABU BAKAR|2 SIGMA",
+            "70|NURUL FARISAH BINTI RIDZUAN|2 SIGMA",
+            "71|RAIZI BIN RIMIE|2 SIGMA",
+            "72|ZANDRA QALESYA BINTI HAFIZ AZMI|2 SIGMA",
+            "73|MUHAMMAD ADAM MUKHRIZ BIN KHAIRUL AZHAR|2 THETA",
+            "74|MUHAMMAD ZULKARNAIN BIN MOHD NOOR|2 THETA",
+            "75|NUR QASEH QHALISHA BINTI ABDULLAH|2 THETA",
+            "76|RAJA NUR IZZAYU QALESYA BINTI RAJA ZAKARIA|2 THETA",
+            "77|YAJANNAH DAMIA BINTI ROSLAN|3 ALFA",
+            "78|AIMY NURHIDAYAH BINTI AZMEY|3 BETA",
+            "79|NUR HAFIZAH KHALISAH BINTI MOHD PADZLI|3 DELTA",
+            "80|PUTRA MUHAMMAD QUSHAYYI BIN LUKMAN|3 DELTA",
+            "81|WAN NUR ASYIRA BINTI ABDULLAH|3 DELTA",
+            "82|MUHAMMAD ZUHAILY BIN AMIRUDIN|3 EPSILON",
+            "83|SITI NOR KHAIRUNNISA BINTI HERMAN|3 EPSILON",
+            "84|FAKHRULZAMAN BIN KAMARULZAMAN|3 KAPPA",
+            "85|MUHAMMAD AQEEF HAIKAL BIN INCHE AZIZ|3 KAPPA",
+            "86|NUR FAQIHAH NAQISYA BINTI SHAHLAN|3 KAPPA",
+            "87|NUR FARISHA SYAFINA BINTI ABDULLAH|3 KAPPA",
+            "88|NURFARA SYAFIRA BINTI NORIZAM|3 KAPPA",
+            "89|MERISSA SAFIYYA BINTI KAMARUZAMAN|3 LAMBDA",
+            "90|NUR QISTINA BINTI MOHD HANAFIAH|3 LAMBDA",
+            "91|SITI RABIATUL ADAWIAH BINTI MOHIMIN|3 NEUTRON",
+            "92|ELISA KAFAF BINTI RAMLI|3 OMEGA",
+            "93|MUHAMMAD AFIFF FITRI BIN AHZLI|3 OMEGA",
+            "94|MUHAMMAD ALIF AIMAN BIN SULAIMAN|3 OMEGA",
+            "95|MUHAMMAD AMIRUL FARIS BIN ATHA|3 OMEGA",
+            "96|MUHAMMAD ZHAFIR FARHAN BIN ABDULLAH|3 OMEGA",
+            "97|NUR JANATUL SUMAIYAH BINTI MOHD AMSYARI|3 OMEGA",
+            "98|NURUL QASEH QASREENA BINTI ISMADI|3 OMEGA",
+            "99|SITI ZULAIKHA BINTI APANDI|3 OMEGA",
+            "100|MUHAMAD NURHISYAM BIN AIDIN|3 OMEGA",
+            "101|MUHAMMAD AFIF ZAFRAN BIN MOHD AFERO|3 SIGMA",
+            "102|MUHAMMAD SHAFIQ ASHRAF BIN ABDULLAH|3 SIGMA",
+            "103|NOOR AZIZAH BINTI KHAIRUL NIZAM|3 SIGMA",
+            "104|NORINA ANAK SELIMAN|3 SIGMA",
+            "105|NUR ALIA AMIRA BINTI ABDULLAH|3 SIGMA",
+            "106|SITI NUR AFIQAH IMANI BINTI NAZRI|3 SIGMA",
+            "107|AHMAD NAZIM SHAH PUTRA BIN SAIFUL NIZAM|3 THETA",
+            "108|AMANI NUR DAMIA BINTI ABDUL KHALID|3 THETA",
+            "109|AMANI NUR DHANIAH BINTI ABDUL KHALID|3 THETA",
+            "110|MUHAMMAD AKMAL BIN ANUAR|3 THETA",
+            "111|MUHAMMAD SHARIL IMAN BIN PAZDIR|3 THETA",
+            "112|NUR ARISSYA BATRISYIA BINTI YUSRI SHAH|3 THETA",
+            "113|SHAMIL IKHWAL BIN SAMSUDIN|3 THETA",
+            "114|NURIDAH BALQIS BINTI JOHAN|3 THETA",
+            "115|IRIS NATASYA BINTI ISMAZALI|4 ALFA",
+            "116|MUHAMAD AL HAFIZ BIN ROSMAN|4 ALFA",
+            "117|SAIYIDAH AISYAH BINTI MOHD ARIFFIN|4 ALFA",
+            "118|NUR SYAFIQAH ALIA BINTI INCHE AZIZ|4 BETA",
+            "119|NURUL HANNA AMANI BINTI SAFWAN|4 BETA",
+            "120|AINA SYAMIMI BINTI HARIZAL|4 BETA",
+            "121|MUHAMMAD DANIAL QUSYAIRY BIN ABDULLAH|4 BETA",
+            "122|NORHUSNA ADAWIYAH BINTI NAZARUDDIN|4 DELTA",
+            "123|NURUL AMALINA BINTI AZMI|4 DELTA",
+            "124|NORHUSNA ADAWIYAH BINTI NAZARUDDIN|4 DELTA",
+            "125|NURUL AMALINA BINTI AZMI|4 DELTA",
+            "126|NUR HUSNA HUMAIRA BINTI ABDULLAH|4 DELTA",
+            "127|MUHAMMAD ARFAN DANISH BIN AZMAN|4 EPSILON",
+            "128|NUR ANIESA BINTI MOHD IDRIS|4 EPSILON",
+            "129|AHMAD AMIR ADAM BIN AHMAD SABRI|4 GAMMA",
+            "130|NUR FATHIAH SYAZWANI BINTI ABDULLAH|4 GAMMA",
+            "131|MOHAMAD SHARUL AFIQ BIN NORIZAN|4 GAMMA",
+            "132|AMELIA RAIHANAH BINTI ROSLI|4 KAPPA",
+            "133|MUHAMMAD SHAHIRSHAH BIN DAHLAN|4 KAPPA",
+            "134|NUR AMANI BINTI ASHARI|4 LAMBDA",
+            "135|SHAHRIL BIN SAHIM|4 LAMBDA",
+            "136|MUHAMAD NAUFAL FAHMI BIN JASMADI|4 NEUTRON",
+            "137|MUHAMMAD BADRI BIN RIDZUAN|4 NEUTRON",
+            "138|NUR SUMAYYAH NASUHA BINTI MOHD SAZALI|4 NEUTRON",
+            "139|MOHAMMAD SHAH ROHJAIMI BIN JOHAN|4 NEUTRON",
+            "140|MUHAMMAD DANIEL BIN OSMAN|4 OMEGA",
+            "141|PUTRI ANISA BINTI ABDULLAH|4 OMEGA",
+            "142|MUHAMMAD DARISH HAIKAL BIN ABDULLAH|4 OMEGA",
+            "143|MUHAMMAD SYAKIR BIN SHAMSHOL|4 OMEGA",
+            "144|MUHAMMAD SYAQIR RAMADHAN BIN SAHLI|4 SIGMA",
+            "145|WANDA ARIANA BINTI AZMAN|4 SIGMA"
+        ].map(row => {
+            const [no, nama, kelas] = row.split('|');
+            return { no: Number(no), nama, kelas, ting: kelas.charAt(0) };
+        });
+
+        // ============================================================
+        // 3. DATA AHLI JAWATANKUASA (INDUK & PELAKSANA)
+        // ============================================================
+        const AJK_DATA = [
+            {
+                group: 'Jawatankuasa Induk',
+                accent: 'amber',
+                items: [
+                    { role: 'Pengerusi', members: 'Puan Norala binti Ab Kadir' },
+                    { role: 'Timbalan Pengerusi', members: 'Puan Azlinda binti Abdullah' },
+                    { role: 'Naib Pengerusi', members: 'Puan Hazrin bt Mat Liki, Puan Zahanim binti Zainal Abidin, Encik Mohd Khairudin bin Ab. Wahid, Encik Saifulamri bin Sailan' },
+                    { role: 'Setiausaha', members: "Puan Mastura binti Robani Ma'arof" },
+                    { role: 'Penolong Setiausaha', members: 'Puan Siti Sakinah binti Hussain' }
+                ]
+            },
+            {
+                group: 'Penyelaras: Suria Mazura binti Md Salleh (GKMP Bahasa)',
+                accent: 'sky',
+                items: [
+                    { role: 'Pengurus Lantai', members: "Mastura binti Robani@Ma'arof", task: 'Memastikan kelancaran majlis & menyediakan pelan lantai.' },
+                    { role: 'Pengacara Majlis', members: 'Normaziana binti Mohamad Salleh', task: 'Mengacarakan majlis dari mula hingga tamat.' },
+                    { role: 'Teks Ucapan', members: 'Siti Hairani binti Zulkifli, Siti Asmah binti Abdullah', task: 'Menyediakan dan menyerahkan teks ucapan Pengetua dan perasmi.' },
+                    { role: 'Buku Program', members: 'Rina Shazwanee binti Abdul Aziz', task: 'Menyediakan buku program fizikal & digital (Flip book).' }
+                ]
+            },
+            {
+                group: 'Penyelaras: Pn Rosmaliza binti Yaakob (GKMP Teknik & Vokasional)',
+                accent: 'sky',
+                items: [
+                    { role: 'ICT, Multimedia & Gimik Perasmian', members: 'Siti Amirah binti Mohd Noh, Tan See Peng', task: 'Menyediakan backdrop, montaj & mengurus teknikal ICT/LED.' },
+                    { role: 'Persediaan Tempat', members: 'Muhamad Khaider bin Bustami, Ahmad Imran bin Ahmad Hafidz, Muhammad Nabil Najmie bin Muhammad Hasbullah', task: 'Susun atur dewan, kerusi & meja agihan uniform sekolah.' },
+                    { role: 'Siaraya', members: 'Ahmad Taufiq bin Che Awang', task: 'Memastikan sistem PA berfungsi dengan baik sepanjang majlis.' }
+                ]
+            },
+            {
+                group: 'Penyelaras: Zuridah binti Kamil (GKMP Kemanusiaan)',
+                accent: 'sky',
+                items: [
+                    { role: 'Buku Pelawat', members: 'Siti Nabilah binti Ramzi', task: 'Menyediakan meja pendaftaran & buku pelawat di foyer parkir pengetua.' },
+                    { role: 'Bacaan Doa', members: 'Nurzahida binti Murgani', task: 'Menyediakan teks dan melatih murid (Rakan Surau) memimpin doa.' },
+                    { role: 'Fotografi', members: 'Ros Ashakirah binti Che Ismail, SVG Fotografi', task: 'Merakam gambar sepanjang program untuk dokumentasi.' },
+                    { role: 'Kebersihan', members: 'Nur Dinie Afiqah binti Mohd Marjan, Kelab Alam Sekitar', task: 'Memastikan dewan bersih serta menyediakan plastik sampah.' }
+                ]
+            },
+            {
+                group: 'Penyelaras: Gobinath a/l Rajanderan (GKMP Sains & Matematik)',
+                accent: 'sky',
+                items: [
+                    { role: 'Jamuan', members: 'Masrini binti Mohd Nor', task: 'Memastikan hidangan jamuan tersedia dan tersusun.' },
+                    { role: 'Disiplin', members: 'Munzir Amnan bin Nordin, Johan Mahudi bin Selamat', task: 'Mengawal disiplin dan pergerakan murid dalam dewan.' },
+                    { role: 'Sijil & Cenderamata', members: "Mastura binti Robani@Ma'arof", task: 'Mengurus sijil dan cenderamata untuk perasmi.' },
+                    { role: 'Dokumentasi', members: "Mastura binti Robani@Ma'arof (Majlis Perasmian), Siti Sakinah binti Hussin (Back To School)", task: 'Menyediakan bahan dokumentasi lengkap program.' }
+                ]
+            },
+            {
+                group: 'AJK Khas Back To School',
+                accent: 'emerald',
+                items: [
+                    { role: 'Pengurus Peserta & Pendaftaran Murid', members: 'Farrah Izzati binti Mohd Saufi (Sesi Pagi), Elishnorazmaliza binti Rajemi (Sesi Petang)', task: 'Memaklumkan & memastikan kehadiran murid penerima sumbangan.' },
+                    { role: 'Pengurus Peserta (Agihan)', members: 'Siti Nor Nadhirah binti Johari, Nuryani binti Yahya, Rasyidah binti Rasman, Insyirah binti Jamaluddin', task: 'Pendaftaran, penyusunan giliran dan penandaan nama penerimaan.' },
+                    { role: 'Simbolik Penyerahan', members: 'Sakinah binti Hussain, Nur Athirah bt Elish, Farah Izzati', task: 'Memilih & memastikan murid penerima simbolik berpakaian kemas ke pentas.' }
+                ]
+            }
+        ];
+
+        // ============================================================
+        // 4. KEADAAN APLIKASI (STATE)
+        // ============================================================
+        const state = {
+            activeView: 'utama',
+            homeSession: 'pagi',
+            homeDay: 'selasa', // Lalai Selasa (Hari Pelancaran LED & Back to School)
+            m1Session: 'semua',
+            m1Day: 'semua',
+            btsSubtab: 'tentatif',
+            recipientForm: 'semua',
+            largeFont: false
+        };
+
+        // ============================================================
+        // 5. FUNGSI NAVIGASI UTAMA & SUB-TAB
+        // ============================================================
+        function navigateTo(viewId) {
+            state.activeView = viewId;
+            const views = ['utama', 'minggu1', 'ledbts', 'info'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.toggle('hidden', v !== viewId);
+            });
+
+            // Kemas kini gaya butang navigasi bawah
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.nav === viewId;
+                btn.className = `nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 transition ${
+                    isActive
+                        ? 'text-sky-400 bg-sky-500/10'
+                        : 'text-slate-400 hover:text-slate-200'
+                }`;
+            });
+
+            // Skrol ke atas secara lancar
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openBackToSchool(subtab = 'tentatif') {
+            navigateTo('ledbts');
+            setBtsSubtab(subtab);
+        }
+
+        function setBtsSubtab(subtab) {
+            state.btsSubtab = subtab;
+            const tabs = ['tentatif', 'penerima', 'pelan', 'ajk'];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`bts-panel-${t}`);
+                if (panel) panel.classList.toggle('hidden', t !== subtab);
+            });
+
+            document.querySelectorAll('.bts-tab-btn').forEach(btn => {
+                const active = btn.dataset.btsTab === subtab;
+                btn.className = `bts-tab-btn py-2.5 px-1.5 rounded-xl text-xs font-bold text-center transition ${
+                    active
+                        ? 'bg-amber-400 text-slate-950 shadow-sm'
+                        : 'text-slate-400 hover:text-white'
+                }`;
+            });
+
+            if (subtab === 'penerima') renderRecipients();
+            if (subtab === 'ajk') renderAjk();
+        }
+
+        // ============================================================
+        // 6. PAPARAN UTAMA (SESI, HARI & GARIS MASA)
+        // ============================================================
+        function setHomeSession(session) {
+            state.homeSession = session;
+            renderHome();
+        }
+
+        function toggleHomeSession() {
+            state.homeSession = state.homeSession === 'pagi' ? 'petang' : 'pagi';
+            renderHome();
+        }
+
+        function setHomeDay(dayId) {
+            state.homeDay = dayId;
+            renderHome();
+        }
+
+        function renderHome() {
+            const isPagi = state.homeSession === 'pagi';
+
+            // Kemas kini suis sesi
+            const btnPagi = document.getElementById('btn-sesi-pagi');
+            const btnPetang = document.getElementById('btn-sesi-petang');
+
+            btnPagi.setAttribute('aria-selected', isPagi);
+            btnPetang.setAttribute('aria-selected', !isPagi);
+
+            btnPagi.className = `py-2.5 px-3 rounded-xl text-center text-xs sm:text-sm font-bold transition ${
+                isPagi ? 'bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20' : 'text-slate-400 hover:text-slate-200'
+            }`;
+            btnPetang.className = `py-2.5 px-3 rounded-xl text-center text-xs sm:text-sm font-bold transition ${
+                !isPagi ? 'bg-indigo-500 text-white shadow-md shadow-indigo-500/25' : 'text-slate-400 hover:text-slate-200'
+            }`;
+
+            // Kemas kini sub-tajuk sesi
+            document.getElementById('home-session-subtitle').textContent = isPagi
+                ? 'Januari 2027 • Sesi Pagi'
+                : 'Januari 2027 • Sesi Petang';
+
+            // Jana jalur 5 hari
+            const dayContainer = document.getElementById('home-day-selector');
+            dayContainer.innerHTML = DAYS_META.map(d => {
+                const active = d.id === state.homeDay;
+                const activeStyle = isPagi
+                    ? 'bg-sky-500/20 border-sky-400 text-white shadow-sm shadow-sky-500/20'
+                    : 'bg-indigo-500/25 border-indigo-400 text-white shadow-sm shadow-indigo-500/20';
+                const shortColor = active ? (isPagi ? 'text-sky-300' : 'text-indigo-300') : 'text-slate-400';
+
+                return `
+                    <button type="button" onclick="setHomeDay('${d.id}')" role="tab" aria-selected="${active}"
+                        class="rounded-2xl py-2.5 px-1 border text-center transition active:scale-95 ${active ? activeStyle : 'bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-300'}">
+                        <span class="block text-[10px] font-bold ${shortColor}">${d.short}</span>
+                        <span class="block text-sm font-extrabold mt-0.5">${d.dateNum}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Tajuk hari aktif
+            const activeMeta = DAYS_META.find(d => d.id === state.homeDay);
+            document.getElementById('home-active-day-title').textContent = `${activeMeta.fullDate} • ${isPagi ? 'Sesi Pagi (T3–T5)' : 'Sesi Petang (T1–T2)'}`;
+
+            // Jana garis masa menegak
+            const items = SCHEDULE_DATA[state.homeSession][state.homeDay] || [];
+            const timelineEl = document.getElementById('home-timeline');
+
+            timelineEl.innerHTML = items.map((item, idx) => {
+                const isHighlight = item.highlight;
+                const isBreak = item.isBreak;
+
+                const timeColor = isHighlight ? 'text-amber-400' : (isBreak ? 'text-slate-500' : 'text-slate-200');
+                const dotClass = isHighlight
+                    ? 'w-3 h-3 bg-amber-400 ring-4 ring-amber-400/20'
+                    : (isBreak ? 'w-2 h-2 bg-slate-600' : (isPagi ? 'w-2.5 h-2.5 bg-sky-400' : 'w-2.5 h-2.5 bg-indigo-400'));
+                const lineClass = isHighlight ? 'bg-amber-500/40' : 'bg-slate-800';
+                const cardClass = isHighlight
+                    ? 'bg-gradient-to-r from-amber-500/15 to-slate-900 border-amber-400/45 hover:border-amber-300'
+                    : (isBreak
+                        ? 'bg-slate-900/45 border-slate-800/70'
+                        : 'bg-slate-900/90 border-slate-800 hover:border-sky-400/40');
+
+                return `
+                    <div class="flex gap-3 items-stretch">
+                        <div class="w-12 shrink-0 text-right pt-1.5">
+                            <span class="text-xs font-extrabold ${timeColor} block">${item.timeStart}</span>
+                            <span class="text-[10px] text-slate-500">${item.period}</span>
+                        </div>
+                        <div class="w-0.5 ${lineClass} relative flex justify-center shrink-0">
+                            <span class="${dotClass} rounded-full mt-2"></span>
+                        </div>
+                        <button type="button" onclick="openSlotModal('${state.homeSession}', '${state.homeDay}', ${idx})"
+                            class="flex-1 text-left rounded-2xl border p-3.5 transition active:scale-[0.99] ${cardClass}">
+                            <div class="flex items-start justify-between gap-2">
+                                <p class="text-sm font-bold ${isHighlight ? 'text-amber-200' : (isBreak ? 'text-slate-400' : 'text-white')} leading-snug">
+                                    ${item.title}
+                                </p>
+                                ${!isBreak ? `<span class="text-slate-500 text-xs shrink-0 mt-0.5">›</span>` : ''}
+                            </div>
+                            <p class="text-xs ${isHighlight ? 'text-slate-200' : 'text-slate-400'} mt-1">
+                                ${item.location}
+                            </p>
+                            ${item.actionBts ? `
+                                <span class="inline-flex items-center gap-1 mt-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/35 text-[10px] font-bold text-amber-300">
+                                    ★ Acara Utama • Ketik untuk butiran
+                                </span>
+                            ` : ''}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            // Kemas kini kad tukar sesi pantas
+            const switchCard = document.getElementById('home-switch-session-card');
+            if (isPagi) {
+                switchCard.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/35 flex items-center justify-center text-indigo-300 shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-indigo-200">Lihat Sesi Petang • 1.00 – 6.20 ptg</p>
+                            <p class="text-xs text-slate-400 truncate">Program SERASI Indah Gemilang (T1–T2)</p>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-[11px] font-bold text-indigo-300 shrink-0">Tukar →</span>
+                `;
+            } else {
+                switchCard.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/35 flex items-center justify-center text-sky-300 shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-sky-200">Lihat Sesi Pagi • 7.30 pg – 12.50 tgh</p>
+                            <p class="text-xs text-slate-400 truncate">Pelancaran LED, Disiplin &amp; Kokurikulum (T3–T5)</p>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-[11px] font-bold text-sky-300 shrink-0">Tukar →</span>
+                `;
+            }
+        }
+
+        // ============================================================
+        // 7. PAPARAN MINGGU 1 PENUH (TAPIS & CARI)
+        // ============================================================
+        function setWeek1Filter(type, value) {
+            if (type === 'session') state.m1Session = value;
+            if (type === 'day') state.m1Day = value;
+            renderWeek1Full();
+        }
+
+        function clearWeek1Search() {
+            document.getElementById('m1-search').value = '';
+            renderWeek1Full();
+        }
+
+        function renderWeek1Full() {
+            const q = (document.getElementById('m1-search').value || '').trim().toLowerCase();
+            document.getElementById('m1-clear-search').classList.toggle('hidden', q.length === 0);
+
+            // Gaya butang sesi
+            document.querySelectorAll('.m1-session-btn').forEach(btn => {
+                const active = btn.dataset.m1Session === state.m1Session;
+                btn.className = `m1-session-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+                    active ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
+                }`;
+            });
+
+            // Gaya butang hari
+            document.querySelectorAll('.m1-day-btn').forEach(btn => {
+                const active = btn.dataset.m1Day === state.m1Day;
+                btn.className = `m1-day-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                    active ? 'bg-sky-500/20 text-sky-300 border-sky-400' : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
+                }`;
+            });
+
+            const sessionsToShow = state.m1Session === 'semua' ? ['pagi', 'petang'] : [state.m1Session];
+            const daysToShow = state.m1Day === 'semua' ? DAYS_META : DAYS_META.filter(d => d.id === state.m1Day);
+
+            let html = '';
+            let totalFound = 0;
+
+            daysToShow.forEach(dayMeta => {
+                let dayBlocks = '';
+
+                sessionsToShow.forEach(ses => {
+                    const slots = (SCHEDULE_DATA[ses][dayMeta.id] || []).map((item, idx) => ({ ...item, idx })).filter(item => {
+                        if (!q) return true;
+                        const blob = `${item.title} ${item.location} ${item.pic || ''} ${item.target || ''} ${item.notes || ''}`.toLowerCase();
+                        return blob.includes(q);
+                    });
+
+                    if (slots.length > 0) {
+                        totalFound += slots.length;
+                        const badgeClass = ses === 'pagi'
+                            ? 'bg-sky-500/15 text-sky-300 border-sky-400/30'
+                            : 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30';
+
+                        dayBlocks += `
+                            <div class="space-y-2">
+                                <span class="inline-block px-2.5 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider ${badgeClass}">
+                                    ${ses === 'pagi' ? 'Sesi Pagi (T3–T5)' : 'Sesi Petang (T1–T2)'}
+                                </span>
+                                <div class="space-y-2">
+                                    ${slots.map(s => `
+                                        <button type="button" onclick="openSlotModal('${ses}', '${dayMeta.id}', ${s.idx})"
+                                            class="w-full text-left rounded-xl p-3 border transition ${s.highlight ? 'bg-amber-500/10 border-amber-400/40' : 'bg-slate-950/80 border-slate-800 hover:border-slate-700'}">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="text-[11px] font-bold ${s.highlight ? 'text-amber-300' : 'text-sky-400'}">${s.timeRange}</span>
+                                                <span class="text-[10px] text-slate-500">Butiran ›</span>
+                                            </div>
+                                            <p class="text-sm font-bold text-white mt-0.5">${s.title}</p>
+                                            <p class="text-xs text-slate-400 mt-0.5">${s.location} ${s.pic ? `• PIC: ${s.pic}` : ''}</p>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                if (dayBlocks) {
+                    html += `
+                        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3.5">
+                            <h3 class="text-sm font-extrabold text-white border-b border-slate-800 pb-2">${dayMeta.fullDate}</h3>
+                            ${dayBlocks}
+                        </div>
+                    `;
+                }
+            });
+
+            if (totalFound === 0) {
+                html = `
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-8 text-center">
+                        <p class="text-sm font-bold text-slate-300">Tiada aktiviti sepadan ditemui.</p>
+                        <p class="text-xs text-slate-500 mt-1">Cuba kata kunci lain atau tetapkan semula penapis.</p>
+                    </div>
+                `;
+            }
+
+            document.getElementById('m1-results').innerHTML = html;
+        }
+
+        // ============================================================
+        // 8. SENARAI PENERIMA BACK TO SCHOOL (145 MURID)
+        // ============================================================
+        function setRecipientForm(ting) {
+            state.recipientForm = ting;
+            renderRecipients();
+        }
+
+        function clearRecipientSearch() {
+            document.getElementById('penerima-search').value = '';
+            renderRecipients();
+        }
+
+        function renderRecipients() {
+            const q = (document.getElementById('penerima-search').value || '').trim().toLowerCase();
+            document.getElementById('penerima-clear').classList.toggle('hidden', q.length === 0);
+
+            document.querySelectorAll('.ting-btn').forEach(btn => {
+                const active = btn.dataset.ting === state.recipientForm;
+                btn.className = `ting-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                    active ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
+                }`;
+            });
+
+            const filtered = RECIPIENTS_RAW.filter(r => {
+                const matchTing = state.recipientForm === 'semua' || r.ting === state.recipientForm;
+                const matchQ = !q || r.nama.toLowerCase().includes(q) || r.kelas.toLowerCase().includes(q) || String(r.no) === q;
+                return matchTing && matchQ;
+            });
+
+            document.getElementById('penerima-count-badge').textContent = `${filtered.length} Murid`;
+
+            const listEl = document.getElementById('penerima-list');
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-8 text-center">
+                        <p class="text-sm font-bold text-slate-300">Nama murid tidak ditemui.</p>
+                        <p class="text-xs text-slate-500 mt-1">Sila semak ejaan nama atau pilih penapis 'Semua'.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(r => `
+                <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3.5 py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-8 h-8 rounded-lg bg-slate-950 border border-slate-800 text-xs font-extrabold text-amber-300 flex items-center justify-center shrink-0">
+                            ${r.no}
+                        </span>
+                        <p class="text-xs sm:text-sm font-semibold text-white leading-snug break-words">${r.nama}</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/30 text-[11px] font-bold text-sky-300 shrink-0">
+                        ${r.kelas}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // ============================================================
+        // 9. PELAN DEWAN & SENARAI AJK
+        // ============================================================
+        function selectHallZone(title, desc) {
+            const box = document.getElementById('pelan-info-box');
+            box.innerHTML = `<span class="font-extrabold text-amber-300">${title}:</span> <span class="text-slate-100">${desc}</span>`;
+            box.className = 'rounded-xl bg-amber-500/15 border border-amber-400/45 p-3 text-xs transition';
+        }
+
+        function renderAjk() {
+            const q = (document.getElementById('ajk-search').value || '').trim().toLowerCase();
+            const container = document.getElementById('ajk-list');
+
+            let html = '';
+            AJK_DATA.forEach(sec => {
+                const items = sec.items.filter(it => {
+                    if (!q) return true;
+                    return `${sec.group} ${it.role} ${it.members} ${it.task || ''}`.toLowerCase().includes(q);
+                });
+
+                if (items.length > 0) {
+                    const headerColor = sec.accent === 'amber' ? 'text-amber-300' : (sec.accent === 'emerald' ? 'text-emerald-300' : 'text-sky-300');
+                    html += `
+                        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider ${headerColor} border-b border-slate-800 pb-2">${sec.group}</h4>
+                            <div class="space-y-2.5">
+                                ${items.map(it => `
+                                    <div class="rounded-xl bg-slate-950/80 border border-slate-800/90 p-3">
+                                        <p class="text-xs font-extrabold text-white">${it.role}</p>
+                                        <p class="text-xs text-sky-200 mt-0.5">${it.members}</p>
+                                        ${it.task ? `<p class="text-[11px] text-slate-400 mt-1">${it.task}</p>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html || `
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 text-center text-xs text-slate-400">
+                    Tiada rekod AJK sepadan ditemui.
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // 10. MODAL BUTIRAN & ATUR CARA RASMI
+        // ============================================================
+        function openSlotModal(session, dayId, index) {
+            const item = SCHEDULE_DATA[session][dayId][index];
+            if (!item) return;
+
+            const dayMeta = DAYS_META.find(d => d.id === dayId);
+            document.getElementById('modal-badge').textContent = `${dayMeta.fullDate} • ${session === 'pagi' ? 'Sesi Pagi' : 'Sesi Petang'}`;
+            document.getElementById('modal-title').textContent = item.title;
+
+            let bodyHtml = `
+                <div class="grid grid-cols-1 gap-2.5 text-xs">
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+                        <span class="text-slate-400 block">Masa</span>
+                        <span class="font-bold text-amber-300 text-sm">${item.timeRange}</span>
+                    </div>
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+                        <span class="text-slate-400 block">Lokasi / Tempat</span>
+                        <span class="font-bold text-white text-sm">${item.location}</span>
+                    </div>
+                    ${item.pic ? `
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+                        <span class="text-slate-400 block">Guru Bertanggungjawab (PIC)</span>
+                        <span class="font-semibold text-sky-200">${item.pic}</span>
+                    </div>` : ''}
+                    ${item.target ? `
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+                        <span class="text-slate-400 block">Sasaran Murid</span>
+                        <span class="font-semibold text-slate-100">${item.target}</span>
+                    </div>` : ''}
+                    ${item.notes ? `
+                    <div class="rounded-xl bg-sky-500/10 border border-sky-400/25 p-3">
+                        <span class="text-sky-300 font-bold block mb-1">Keterangan Ringkas</span>
+                        <span class="text-slate-200 leading-relaxed">${item.notes}</span>
+                    </div>` : ''}
+                </div>
+            `;
+
+            if (item.actionBts) {
+                bodyHtml += `
+                    <button type="button" onclick="closeModal(); openBackToSchool('tentatif');" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-xs shadow-md transition">
+                        Buka Halaman Penuh Back to School SMKPI →
+                    </button>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function openAturCaraModal() {
+            document.getElementById('modal-badge').textContent = 'Atur Cara Perhimpunan Rasmi';
+            document.getElementById('modal-title').textContent = 'Isnin & Selasa (Sesi Pagi)';
+            document.getElementById('modal-body').innerHTML = `
+                <div class="space-y-3 text-xs">
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-1.5">
+                        <p class="font-extrabold text-sky-300">Isnin (7.30 – 8.40 pagi)</p>
+                        <p class="text-slate-300">• 7.30 pg: Ketibaan Pentadbir</p>
+                        <p class="text-slate-300">• 7.30 – 7.50 pg: Bacaan Yasin &amp; Doa Selamat (Ustaz Johan Mahudi)</p>
+                        <p class="text-slate-300">• 7.50 – 8.40 pg: Perhimpunan (Nyanyian Lagu Kebangsaan, Negeri Selangor &amp; Sekolah, Ikrar, Doa, Ucapan Guru Bertugas Minggu 1, Ucapan Pengetua, Pengumuman &amp; Surah Al-Asr)</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-1.5">
+                        <p class="font-extrabold text-amber-300">Selasa (7.30 – 8.00 pagi)</p>
+                        <p class="text-slate-300">• 7.30 pg: Ketibaan Pentadbir &amp; PPS</p>
+                        <p class="text-slate-300">• 7.30 – 8.00 pg: Nyanyian Lagu Negaraku, Ucapan Pegawai Polis Seranta (PPS), Pengumuman &amp; Bacaan Surah Al-Asr</p>
+                        <p class="text-slate-400">• Jamuan Pentadbir Sahaja (PIC: Tzar)</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        function closeModalBackdrop(e) {
+            if (e.target.id === 'detail-modal') closeModal();
+        }
+
+        // ============================================================
+        // 11. UTILITI: SAIZ FON, SALIN KLIPBOD & TOAST
+        // ============================================================
+        function toggleFontSize() {
+            state.largeFont = !state.largeFont;
+            document.documentElement.style.fontSize = state.largeFont ? '18px' : '16px';
+            document.getElementById('font-label').textContent = state.largeFont ? 'Besar' : 'Biasa';
+            showToast(state.largeFont ? 'Saiz tulisan dibesarkan' : 'Saiz tulisan biasa');
+        }
+
+        function copyEventSummary() {
+            const summaryText = [
+                '📢 MAKLUMAN PROGRAM SMK PULAU INDAH (MINGGU 1 - 2027)',
+                '',
+                '✨ Majlis Perasmian Sumbangan Skrin LED & Back to School SMKPI',
+                '📅 Tarikh: Selasa, 5 Januari 2027',
+                '⏰ Masa: 10.30 pagi',
+                '📍 Tempat: Dewan Samudera Damai',
+                '',
+                '📘 Minggu 1 Persekolahan: 4 – 8 Januari 2027',
+                '• Sesi Pagi (T3–T5): 7.30 pg – 12.50 tgh (Kha/Jum: 12.20 tgh)',
+                '• Sesi Petang (T1–T2): 1.00 ptg – 6.20 ptg (Jum: 2.20 ptg)',
+                '',
+                'Berilmu Berbakti — SMK Pulau Indah'
+            ].join('\n');
+
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = summaryText;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('Ringkasan majlis disalin ke klipbod!');
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0');
+            t.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                t.classList.remove('opacity-100');
+                t.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        // Tutup modal menggunakan kekunci Escape
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ============================================================
+        // 12. PERMULAAN APLIKASI
+        // ============================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            navigateTo('utama');
+            renderHome();
+            renderWeek1Full();
+            setBtsSubtab('tentatif');
+        });
+    </script>
+</body>
+</html>
